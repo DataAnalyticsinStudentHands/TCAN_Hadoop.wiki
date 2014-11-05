@@ -3,3 +3,95 @@
 This document wants to provide all the necessary information for processing of the pollution data. 
 
 ![](https://github.com/TexasCleanAirNetwork/TCAN_Documentation/blob/master/img/workflow.png)
+
+1. Hadoop “OneHour” package
+**Input**  
+The program requires 3 arguments (in this order):
+
+•	Input folder path (must contain input in csv format)
+•	Output folder path (output folder must not exist)
+•	Pollutant code (as listed in Parameter ID column, see below)
+
+The csv file included in the input folder contains the following columns (in this order):
+
+•	Year
+•	Month
+•	Day
+•	Hour
+•	Minute
+•	Region String
+•	Parameter ID (number)
+•	Name of parameter (unused in code)
+•	Site
+•	Cams (unused in code)
+•	Value
+•	Flag
+Output
+•	part-r-xxxxx result file
+•	_SUCCESS file (ignore)
+
+The content of the result file is organized in the <key, value> form, where:
+
+•	key = Parameter ID,Region,Site,Year,Month,Day,Hour
+•	value = one hour average
+Notes on the code and possible improvements
+•	The list of sites (sensors) to include in the output is currently hardcoded in OneHourMap. It seems like a fair solution, considering that this list is not changed too often.
+•	The output is set to have “,” as <key,value> separator. This way it is easier to convert to .csv.
+
+2.	Hadoop “Avg8” package
+Input
+The program requires 2 arguments (in this order):
+
+•	Input folder path (must contain input in csv format)
+•	Output folder path (output folder must not exist)
+
+The csv file included in the input folder contains the following columns (in this order):
+
+•	Parameter ID (number)
+•	Region String
+•	Site 
+•	Year
+•	Month
+•	Day
+•	Hour
+•	Avg value
+Output
+•	part-r-xxxxx result file
+•	_SUCCESS file (ignore)
+
+The content of the result file is organized in the <key, value> form, where:
+
+•	key = Parameter ID,Region,Site,Year,Month,Day
+•	value = Beginning window hour,Avg Value
+Notes on the code and possible improvements
+•	The 8 hours rolling average is computed following, when possible, the EPA recommendations. A valid 8-hour average is one with at least 75% of the hourly data available. If there are only 6 or 7 hourly averages, divide by 6 or 7. If less than 75% data is available, substitute missing data with Minimum Detectable Level (we set MDL = 0.1). Refer to this link for more information and to this link for info about MDL (pg 134).
+•	To work, the input csv file must be sorted by date.
+•	There seems to be a bug where, despite the input rows being in chronological order in the csv file, they are occasionally read in the wrong order (typically this would cause the inversion of 2 adjacent rows). This causes a not significant, but visible, change in the average value.
+•	If a day in input has values for less than 8 hours, it will not be included in the output.
+3.	Hadoop “HourMax” package
+Input
+The program requires 2 arguments (in this order):
+
+•	Input folder path (must contain input in csv format)
+•	Output folder path (output folder must not exist)
+
+The csv file included in the input folder contains the following columns (in this order):
+
+•	Parameter ID (number)
+•	Region String
+•	Site 
+•	Year
+•	Month
+•	Day
+•	Hour
+•	Avg value
+Output
+•	part-r-xxxxx result file
+•	_SUCCESS file (ignore)
+
+The content of the result file is organized in the <key, value> form, where:
+
+•	key = Parameter ID,Region,Site,Year,Month,Day
+•	value = Max Hour,Max Value
+
+
