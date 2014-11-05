@@ -4,7 +4,7 @@ This document wants to provide all the necessary information for processing of t
 
 ![](https://github.com/TexasCleanAirNetwork/TCAN_Documentation/blob/master/img/workflow.png)
 
-1. Hadoop “OneHour” package  
+### 1. Hadoop “OneHour” package  
 **Input**  
 The program requires 3 arguments (in this order):  
 
@@ -14,21 +14,23 @@ The program requires 3 arguments (in this order):
 
 The csv file included in the input folder contains the following columns (in this order):
 
-•	Year
-•	Month
-•	Day
-•	Hour
-•	Minute
-•	Region String
-•	Parameter ID (number)
-•	Name of parameter (unused in code)
-•	Site
-•	Cams (unused in code)
-•	Value
-•	Flag
-Output
-•	part-r-xxxxx result file
-•	_SUCCESS file (ignore)
+* Year
+* Month
+* Day
+* Hour
+* Minute
+* Region String
+* Parameter ID (number)
+* Name of parameter (unused in code)
+* Site
+* Cams (unused in code)
+* Value
+* Flag
+
+**Output**
+
+* `part-r-xxxxx` result file
+* `_SUCCESS` file (ignore)
 
 The content of the result file is organized in the <key, value> form, where:
 
