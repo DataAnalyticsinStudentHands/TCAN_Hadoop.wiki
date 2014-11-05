@@ -4,13 +4,13 @@ This document wants to provide all the necessary information for processing of t
 
 ![](https://github.com/TexasCleanAirNetwork/TCAN_Documentation/blob/master/img/workflow.png)
 
-1. Hadoop “OneHour” package
+1. Hadoop “OneHour” package  
 **Input**  
-The program requires 3 arguments (in this order):
+The program requires 3 arguments (in this order):  
 
-•	Input folder path (must contain input in csv format)
-•	Output folder path (output folder must not exist)
-•	Pollutant code (as listed in Parameter ID column, see below)
+* Input folder path (must contain input in csv format)
+* Output folder path (output folder must not exist)
+* Pollutant code (as listed in Parameter ID column, see below)
 
 The csv file included in the input folder contains the following columns (in this order):
 
