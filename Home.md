@@ -41,7 +41,7 @@ The content of the result file is organized in the <key, value> form, where:
 
 In terminal, go to server folder containing the jar file "Main2.jar", then insert the command:
 
-'hadoop jar Main2.jar OneHour.OneHourMain <hdfs input folder> <hdfs output folder - must not exist>'
+`hadoop jar Main2.jar OneHour.OneHourMain <hdfs input folder> <hdfs output folder - must not exist>`
 
 _Notes on the code and possible improvements_
 * The list of sites (sensors) to include in the output is currently hardcoded in OneHourMap. It seems like a fair solution, considering that this list is not changed too often.
