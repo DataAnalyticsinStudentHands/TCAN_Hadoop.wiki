@@ -37,6 +37,12 @@ The content of the result file is organized in the <key, value> form, where:
 * key = Parameter ID,Region,Site,Year,Month,Day,Hour
 * value = one hour average
 
+**To run**
+
+In terminal, go to server folder containing the jar file "Main2.jar", then insert the command:
+
+'hadoop jar Main2.jar OneHour.OneHourMain <hdfs input folder> <hdfs output folder - must not exist>'
+
 _Notes on the code and possible improvements_
 * The list of sites (sensors) to include in the output is currently hardcoded in OneHourMap. It seems like a fair solution, considering that this list is not changed too often.
 * The output is set to have “,” as <key,value> separator. This way it is easier to convert to .csv.
