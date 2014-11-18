@@ -47,7 +47,45 @@ In terminal, go to server folder containing the jar file "Main2.jar", then inser
 * The list of sites (sensors) to include in the output is currently hardcoded in OneHourMap. It seems like a fair solution, considering that this list is not changed too often.
 * The output is set to have “,” as <key,value> separator. This way it is easier to convert to .csv.
 
-### 2.	Hadoop “Avg8” package  
+### 2. Hadoop “Valid” package  
+**Input**  
+The program requires 2 arguments (in this order):  
+
+* Input folder path (must contain input in csv format)
+* Output folder path (output folder must not exist)
+
+The csv file included in the input folder contains the following columns (in this order):
+
+* Parameter ID (number)
+* Region String
+* Site 
+* Year
+* Month
+* Day
+* Hour
+* Avg value
+
+**Output**
+
+* `part-r-xxxxx` result file
+* `_SUCCESS` file (ignore)
+
+The content of the result file is organized in the <key, value> form, where:
+
+* key = Parameter ID,Region,Site,Year,Month,Day
+* value = Hour,Value
+
+**To run**
+
+In terminal, go to server folder containing the jar file "Main2.jar", then insert the command:
+
+`hadoop jar ValidDay75.jar Valid.ValidMain <hdfs input folder> <hdfs output folder - must not exist>`
+
+**Notes on the code and possible improvements**
+* This code is designed to eliminate from the source file days with <75% of valid entries (less than 18 hours). The output file is identical in the form but it is ridden of these days.
+* The package "Avg8" was already designed with this function, therefore this passage can be skipped. The output will be the same in either way. ValidDay75 MUST be used if only OneHourAvg is used before HourMax.
+
+### 3.	Hadoop “Avg8” package  
 **Input**  
 The program requires 2 arguments (in this order):  
 
@@ -87,7 +125,7 @@ In terminal, go to server folder containing the jar file "Avg8.jar", then insert
 * There seems to be a bug where, despite the input rows being in chronological order in the csv file, they are occasionally read in the wrong order (typically this would cause the inversion of 2 adjacent rows). This causes a not significant, but visible, change in the average value.
 * If a day in input has values for less than 8 hours, it will not be included in the output.
 
-### 3.	Hadoop “HourMax” package  
+### 4.	Hadoop “HourMax” package  
 **Input**  
 The program requires 2 arguments (in this order):  
 
