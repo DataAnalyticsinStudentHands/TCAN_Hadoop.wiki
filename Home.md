@@ -4,13 +4,13 @@ This document wants to provide all the necessary information for processing of t
 
 ![](https://github.com/TexasCleanAirNetwork/TCAN_Documentation/blob/master/img/workflow.png)
 
-### 1. Hadoop “OneHour” package  
+### 1. Hadoop “OneHourMP” package  
 **Input**  
 The program requires 3 arguments (in this order):  
 
 * Input folder path (must contain input in csv format)
 * Output folder path (output folder must not exist)
-* Pollutant code (as listed in Parameter ID column, see below)
+* Pollutant code(s) (as listed in Parameter ID column, see below). It is possible to list more than one code by writing them separated by comma (no spaces). Example: 42101,44201,88502.
 
 The csv file included in the input folder contains the following columns (in this order):
 
@@ -41,10 +41,10 @@ The content of the result file is organized in the <key, value> form, where:
 
 In terminal, go to server folder containing the jar file "Main2.jar", then insert the command:
 
-`hadoop jar Main2.jar OneHour.OneHourMain <hdfs input folder> <hdfs output folder - must not exist>`
+`hadoop jar OneHourMP.jar OneHourMP.OneHourMPMain <hdfs input folder> <hdfs output folder - must not exist>`
 
 **Notes on the code and possible improvements**
-* The list of sites (sensors) to include in the output is currently hardcoded in OneHourMap. It seems like a fair solution, considering that this list is not changed too often.
+* The list of sites is retrieved from within the code while it is executed. The program is going to look in hdfs for the folder and file /gtoti/sites/sites.txt. To change sites list, simply substitute the text file with a new one. To run in a new environment, the code must be fixed to look for a new path.
 * The output is set to have “,” as <key,value> separator. This way it is easier to convert to .csv.
 
 ### 2. Hadoop “Valid” package  
