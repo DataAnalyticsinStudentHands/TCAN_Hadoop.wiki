@@ -41,7 +41,7 @@ The content of the result file is organized in the <key, value> form, where:
 
 In terminal, go to server folder containing the jar file "OneHourMP.jar", then insert the command:
 
-`hadoop jar OneHourMP.jar OneHourMP.OneHourMPMain <hdfs input folder> <hdfs output folder - must not exist>`<pollutant codes as 1,2,3...>
+`hadoop jar OneHourMP.jar OneHourMP.OneHourMPMain <hdfs input folder> <hdfs output folder - must not exist> <pollutant codes as 1,2,3...>`
 
 **Notes on the code and possible improvements**
 * The list of sites is retrieved from within the code while it is executed. The program is going to look in hdfs for the folder and file /gtoti/sites/sites.txt. To change sites list, simply substitute the text file with a new one. To run in a new environment, the code must be fixed to look for a new path.
