@@ -2,7 +2,7 @@
 
 This document wants to provide all the necessary information for processing of the pollution data. 
 
-![](https://github.com/TexasCleanAirNetwork/TCAN_Documentation/blob/master/img/workflow.png)
+![](https://github.com/DataAnalyticsinStudentHands/DASH-Documentation/blob/master/TCAN/img/workflow.png)
 
 ### 1. Hadoop “OneHourMP” package  
 **Input**  
